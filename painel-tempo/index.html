@@ -91,6 +91,33 @@
       gap: 10px;
     }
 
+    /* SELETOR DE UNIDADE C / F */
+    .unit-toggle {
+      display: flex;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 3px;
+    }
+
+    .unit-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .unit-btn.active {
+      background: var(--accent);
+      color: #090d16;
+      box-shadow: 0 2px 10px var(--accent-glow);
+    }
+
     .btn-geo {
       background: rgba(56, 189, 248, 0.1);
       border: 1px solid rgba(56, 189, 248, 0.25);
@@ -235,7 +262,7 @@
       transform: none;
     }
 
-    /* QUICK CHIPS */
+    /* QUICK CHIPS & FAVORITES */
     .chips-wrapper {
       display: flex;
       align-items: center;
@@ -269,6 +296,28 @@
       background: rgba(56, 189, 248, 0.1);
       border-color: var(--accent);
       color: var(--accent);
+    }
+
+    .chip-fav {
+      border-color: rgba(250, 204, 21, 0.3);
+      background: rgba(250, 204, 21, 0.05);
+    }
+
+    .chip-fav:hover {
+      background: rgba(250, 204, 21, 0.15);
+      border-color: #facc15;
+      color: #facc15;
+    }
+
+    .chip-remove {
+      font-size: 10px;
+      margin-left: 2px;
+      opacity: 0.6;
+    }
+
+    .chip-remove:hover {
+      opacity: 1;
+      color: var(--danger);
     }
 
     /* ERROR BOX */
@@ -320,6 +369,13 @@
       pointer-events: none;
     }
 
+    .location-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
     .location-header h2 {
       font-size: 24px;
       font-weight: 700;
@@ -329,6 +385,32 @@
       font-size: 13px;
       color: var(--text-muted);
       margin-top: 2px;
+    }
+
+    .btn-fav {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-fav:hover {
+      border-color: #facc15;
+      color: #facc15;
+    }
+
+    .btn-fav.active {
+      background: rgba(250, 204, 21, 0.15);
+      border-color: #facc15;
+      color: #facc15;
     }
 
     .temp-display {
@@ -365,6 +447,15 @@
     }
 
     /* DETAILS GRID */
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -398,55 +489,50 @@
       background: rgba(56, 189, 248, 0.08);
       display: grid;
       place-items: center;
-      color: var(--accent);
+      flex-shrink: 0;
     }
 
-    .metric-info .m-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+    .m-label {
+      font-size: 12px;
       color: var(--text-muted);
-      font-weight: 600;
     }
 
-    .metric-info .m-value {
+    .m-value {
       font-size: 16px;
       font-weight: 700;
       margin-top: 2px;
     }
 
-    /* TABS SECTION */
-    .section-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    /* HOURLY FORECAST SCROLL */
+    /* HOURLY SCROLL */
     .hourly-scroll {
       display: flex;
       gap: 12px;
       overflow-x: auto;
       padding-bottom: 8px;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(255,255,255,0.2) transparent;
+      scroll-behavior: smooth;
+    }
+
+    .hourly-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .hourly-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
     }
 
     .hourly-card {
-      min-width: 85px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 12px 10px;
-      text-align: center;
+      border-radius: 16px;
+      padding: 14px 16px;
+      min-width: 85px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-shrink: 0;
+      transition: all 0.2s ease;
     }
 
     .hourly-card.active-hour {
@@ -476,7 +562,7 @@
       font-weight: 600;
     }
 
-    /* DAILY FORECAST LIST */
+    /* DAILY FORECAST LIST WITH BAR CHART */
     .daily-list {
       display: flex;
       flex-direction: column;
@@ -485,7 +571,7 @@
 
     .daily-row {
       display: grid;
-      grid-template-columns: 120px 40px 1fr 90px;
+      grid-template-columns: 110px 36px 50px 1fr 90px;
       align-items: center;
       gap: 12px;
       background: rgba(255, 255, 255, 0.02);
@@ -494,11 +580,12 @@
       border-radius: 14px;
     }
 
-    @media (max-width: 550px) {
+    @media (max-width: 600px) {
       .daily-row {
-        grid-template-columns: 90px 30px 1fr 75px;
+        grid-template-columns: 85px 30px 45px 1fr 75px;
         font-size: 13px;
         padding: 10px 12px;
+        gap: 8px;
       }
     }
 
@@ -516,6 +603,23 @@
       display: flex;
       align-items: center;
       gap: 4px;
+      font-weight: 600;
+    }
+
+    .daily-bar-container {
+      position: relative;
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .daily-bar-fill {
+      position: absolute;
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #f59e0b);
+      border-radius: 10px;
     }
 
     .daily-temp-range {
@@ -558,6 +662,12 @@
         </div>
       </div>
       <div class="top-actions">
+        <!-- SELETOR DE UNIDADES METEOROLÓGICAS -->
+        <div class="unit-toggle">
+          <button id="btnUnitC" class="unit-btn active" title="Exibir em Celsius (°C, km/h)">°C</button>
+          <button id="btnUnitF" class="unit-btn" title="Exibir em Fahrenheit (°F, mph)">°F</button>
+        </div>
+
         <button id="btnGeo" class="btn-geo" title="Usar minha localização atual">
           <span>📍</span> Minha Localização
         </button>
@@ -576,7 +686,7 @@
       </div>
 
       <div class="chips-wrapper">
-        <span class="chips-label">Sugestões:</span>
+        <span class="chips-label">Favoritos & Sugestões:</span>
         <div id="chips"></div>
       </div>
 
@@ -589,17 +699,22 @@
     <main class="weather-grid">
       <!-- HERO: TEMPO ATUAL -->
       <section class="card hero-card" id="heroCard">
-        <div class="location-header">
-          <h2 id="cidadeInfo">Busque uma cidade</h2>
-          <p class="location-meta" id="obsTime">Aguardando consulta...</p>
-        </div>
+        <div>
+          <div class="location-header">
+            <div>
+              <h2 id="cidadeInfo">Busque uma cidade</h2>
+              <p class="location-meta" id="obsTime">Aguardando consulta...</p>
+            </div>
+            <button id="btnFav" class="btn-fav" title="Adicionar aos favoritos">☆</button>
+          </div>
 
-        <div class="temp-display">
-          <div class="weather-icon-lg" id="weatherIcon">🌡️</div>
-          <div>
-            <div class="temp-value" id="temp">--°C</div>
-            <div class="weather-desc" id="weatherDesc">--</div>
-            <div class="feels-like" id="feelsLike">Sensação térmica: --°C</div>
+          <div class="temp-display">
+            <div class="weather-icon-lg" id="weatherIcon">🌡️</div>
+            <div>
+              <div class="temp-value" id="temp">--°C</div>
+              <div class="weather-desc" id="weatherDesc">--</div>
+              <div class="feels-like" id="feelsLike">Sensação térmica: --°C</div>
+            </div>
           </div>
         </div>
 
@@ -645,18 +760,18 @@
           </div>
 
           <div class="metric-card">
-            <div class="metric-icon">⏲️</div>
+            <div class="metric-icon">🌅</div>
             <div class="metric-info">
-              <div class="m-label">Pressão</div>
-              <div class="m-value" id="pressure">-- hPa</div>
+              <div class="m-label">Nascer do Sol</div>
+              <div class="m-value" id="sunrise">--:--</div>
             </div>
           </div>
 
           <div class="metric-card">
-            <div class="metric-icon">👁️</div>
+            <div class="metric-icon">🌇</div>
             <div class="metric-info">
-              <div class="m-label">Visibilidade</div>
-              <div class="m-value" id="visibility">-- km</div>
+              <div class="m-label">Pôr do Sol</div>
+              <div class="m-value" id="sunset">--:--</div>
             </div>
           </div>
         </div>
@@ -714,6 +829,45 @@
       return WMO_CODES[code] || { desc: "Clima variado", icon: "🌡️" };
     }
 
+    // ESTADO DA APLICAÇÃO
+    let currentUnit = localStorage.getItem("weather_unit") || "C"; // "C" ou "F"
+    let currentWeatherData = null;
+    let currentLocationInfo = null;
+
+    // FAVORITOS NO LOCALSTORAGE
+    const FAVORITES_KEY = "weather_favorites";
+    function getFavorites() {
+      try {
+        return JSON.parse(localStorage.getItem(FAVORITES_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveFavorites(favs) {
+      localStorage.setItem(FAVORITES_KEY, JSON.stringify(favs));
+    }
+
+    function isFavorite(lat, lon) {
+      const favs = getFavorites();
+      return favs.some(f => Math.abs(f.lat - lat) < 0.01 && Math.abs(f.lon - lon) < 0.01);
+    }
+
+    function toggleFavorite(location) {
+      let favs = getFavorites();
+      const existingIndex = favs.findIndex(f => Math.abs(f.lat - location.lat) < 0.01 && Math.abs(f.lon - location.lon) < 0.01);
+      
+      if (existingIndex >= 0) {
+        favs.splice(existingIndex, 1);
+      } else {
+        favs.push(location);
+      }
+      
+      saveFavorites(favs);
+      updateFavButtonState();
+      renderChips();
+    }
+
     // Elementos DOM
     const searchInput = document.getElementById("searchInput");
     const autocompleteList = document.getElementById("autocompleteList");
@@ -722,6 +876,10 @@
     const chipsBox = document.getElementById("chips");
     const msgErro = document.getElementById("msgErro");
     const errorText = document.getElementById("errorText");
+
+    const btnUnitC = document.getElementById("btnUnitC");
+    const btnUnitF = document.getElementById("btnUnitF");
+    const btnFav = document.getElementById("btnFav");
 
     const cidadeInfo = document.getElementById("cidadeInfo");
     const obsTime = document.getElementById("obsTime");
@@ -735,34 +893,120 @@
     const humidityEl = document.getElementById("humidity");
     const uvIndexEl = document.getElementById("uvIndex");
     const rainEl = document.getElementById("rain");
-    const pressureEl = document.getElementById("pressure");
-    const visibilityEl = document.getElementById("visibility");
+    const sunriseEl = document.getElementById("sunrise");
+    const sunsetEl = document.getElementById("sunset");
 
     const hourlyList = document.getElementById("hourlyList");
     const dailyList = document.getElementById("dailyList");
 
-    const suggestions = [
-      { name: "São Paulo", country: "Brasil" },
-      { name: "Rio de Janeiro", country: "Brasil" },
-      { name: "Brasília", country: "Brasil" },
-      { name: "Lisboa", country: "Portugal" },
-      { name: "Nova York", country: "EUA" },
-      { name: "Tóquio", country: "Japão" }
+    const defaultSuggestions = [
+      { name: "São Paulo", lat: -23.5475, lon: -46.6361, country: "Brasil" },
+      { name: "Rio de Janeiro", lat: -22.9064, lon: -43.1822, country: "Brasil" },
+      { name: "Brasília", lat: -15.7797, lon: -47.9297, country: "Brasil" },
+      { name: "Lisboa", lat: 38.7167, lon: -9.1333, country: "Portugal" },
+      { name: "Nova York", lat: 40.7143, lon: -74.006, country: "EUA" },
+      { name: "Tóquio", lat: 35.6895, lon: 139.6917, country: "Japão" }
     ];
 
     function renderChips() {
       chipsBox.innerHTML = "";
-      suggestions.forEach(item => {
+      const favs = getFavorites();
+
+      // Renderiza Favoritos primeiro
+      favs.forEach(item => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "chip";
-        btn.textContent = `${item.name}`;
-        btn.addEventListener("click", () => {
+        btn.className = "chip chip-fav";
+        btn.innerHTML = `⭐ ${item.name} <span class="chip-remove" title="Remover dos favoritos">✕</span>`;
+        
+        btn.addEventListener("click", (e) => {
+          if (e.target.classList.contains("chip-remove")) {
+            e.stopPropagation();
+            toggleFavorite(item);
+            return;
+          }
           searchInput.value = item.name;
-          buscarClimaPorNome(item.name);
+          carregarClimaPorCoordenadas(item.lat, item.lon, item.name);
         });
         chipsBox.appendChild(btn);
       });
+
+      // Renderiza Sugestões Padrão que não estão nos favoritos
+      defaultSuggestions.forEach(item => {
+        if (!favs.some(f => f.name === item.name)) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip";
+          btn.textContent = item.name;
+          btn.addEventListener("click", () => {
+            searchInput.value = item.name;
+            carregarClimaPorCoordenadas(item.lat, item.lon, `${item.name}, ${item.country}`);
+          });
+          chipsBox.appendChild(btn);
+        }
+      });
+    }
+
+    function updateFavButtonState() {
+      if (!currentLocationInfo) {
+        btnFav.classList.remove("active");
+        btnFav.textContent = "☆";
+        return;
+      }
+      const fav = isFavorite(currentLocationInfo.lat, currentLocationInfo.lon);
+      if (fav) {
+        btnFav.classList.add("active");
+        btnFav.textContent = "★";
+        btnFav.title = "Remover dos favoritos";
+      } else {
+        btnFav.classList.remove("active");
+        btnFav.textContent = "☆";
+        btnFav.title = "Adicionar aos favoritos";
+      }
+    }
+
+    btnFav.addEventListener("click", () => {
+      if (currentLocationInfo) {
+        toggleFavorite(currentLocationInfo);
+      }
+    });
+
+    // UNIDADES (°C / °F)
+    function setUnit(unit) {
+      if (currentUnit === unit) return;
+      currentUnit = unit;
+      localStorage.setItem("weather_unit", unit);
+
+      btnUnitC.classList.toggle("active", unit === "C");
+      btnUnitF.classList.toggle("active", unit === "F");
+
+      if (currentWeatherData && currentLocationInfo) {
+        updateUI(currentWeatherData, currentLocationInfo);
+      }
+    }
+
+    btnUnitC.addEventListener("click", () => setUnit("C"));
+    btnUnitF.addEventListener("click", () => setUnit("F"));
+
+    function formatTemp(tempC) {
+      if (tempC === null || tempC === undefined) return "--";
+      if (currentUnit === "F") {
+        return Math.round((tempC * 9/5) + 32);
+      }
+      return Math.round(tempC);
+    }
+
+    function formatWind(windKmH) {
+      if (windKmH === null || windKmH === undefined) return "--";
+      if (currentUnit === "F") {
+        const mph = windKmH * 0.621371;
+        return `${mph.toFixed(1)} mph`;
+      }
+      return `${windKmH} km/h`;
+    }
+
+    function getTempUnitSymbol() {
+      return `°${currentUnit}`;
     }
 
     function showError(msg) {
@@ -864,54 +1108,66 @@
       setLoading(true);
 
       try {
-        const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,surface_pressure,wind_speed_10m&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,uv_index,visibility&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto`;
+        const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,surface_pressure,wind_speed_10m&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,uv_index,visibility&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto`;
         
         const res = await fetch(weatherUrl);
         if (!res.ok) throw new Error("Falha ao obter dados meteorológicos.");
         const data = await res.json();
 
-        cidadeInfo.textContent = nomeLocal;
-        coordsEl.textContent = `Coordenadas: ${lat.toFixed(3)}, ${lon.toFixed(3)}`;
+        currentWeatherData = data;
+        currentLocationInfo = { lat, lon, name: nomeLocal };
 
-        // Atualiza Tempo Atual
-        const current = data.current;
-        const wInfo = getWeatherInfo(current.weather_code);
-
-        weatherIcon.textContent = wInfo.icon;
-        tempEl.textContent = `${Math.round(current.temperature_2m)}°C`;
-        weatherDesc.textContent = wInfo.desc;
-        feelsLike.textContent = `Sensação térmica: ${Math.round(current.apparent_temperature)}°C`;
-
-        const now = new Date(current.time);
-        obsTime.textContent = `Atualizado em: ${now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`;
-
-        // Atualiza Métricas Detalhadas
-        windEl.textContent = `${current.wind_speed_10m} km/h`;
-        humidityEl.textContent = `${current.relative_humidity_2m}%`;
-        rainEl.textContent = `${current.precipitation} mm`;
-        pressureEl.textContent = `${Math.round(current.surface_pressure)} hPa`;
-
-        // Métricas que vêm do array hourly para o horário atual
-        if (data.hourly) {
-          const currentHourIndex = data.hourly.time.findIndex(t => new Date(t) >= now) || 0;
-          const uv = data.hourly.uv_index[currentHourIndex];
-          const vis = data.hourly.visibility[currentHourIndex];
-          
-          uvIndexEl.textContent = uv !== undefined ? uv.toFixed(1) : "--";
-          visibilityEl.textContent = vis !== undefined ? `${(vis / 1000).toFixed(1)} km` : "--";
-        }
-
-        // Renderiza Previsão Horária (próximas 24 horas)
-        renderHourly(data.hourly);
-
-        // Renderiza Previsão Semanal (7 dias)
-        renderDaily(data.daily);
+        updateFavButtonState();
+        updateUI(data, currentLocationInfo);
 
       } catch (err) {
         showError(err.message || "Erro ao carregar previsão do tempo.");
       } finally {
         setLoading(false);
       }
+    }
+
+    function updateUI(data, location) {
+      cidadeInfo.textContent = location.name;
+      coordsEl.textContent = `Coordenadas: ${location.lat.toFixed(3)}, ${location.lon.toFixed(3)}`;
+
+      // Atualiza Tempo Atual
+      const current = data.current;
+      const wInfo = getWeatherInfo(current.weather_code);
+
+      weatherIcon.textContent = wInfo.icon;
+      tempEl.textContent = `${formatTemp(current.temperature_2m)}${getTempUnitSymbol()}`;
+      weatherDesc.textContent = wInfo.desc;
+      feelsLike.textContent = `Sensação térmica: ${formatTemp(current.apparent_temperature)}${getTempUnitSymbol()}`;
+
+      const now = new Date(current.time);
+      obsTime.textContent = `Atualizado em: ${now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`;
+
+      // Atualiza Métricas Detalhadas
+      windEl.textContent = formatWind(current.wind_speed_10m);
+      humidityEl.textContent = `${current.relative_humidity_2m}%`;
+      rainEl.textContent = `${current.precipitation} mm`;
+
+      // Nascer e Pôr do Sol
+      if (data.daily && data.daily.sunrise && data.daily.sunset) {
+        const sunriseDate = new Date(data.daily.sunrise[0]);
+        const sunsetDate = new Date(data.daily.sunset[0]);
+        sunriseEl.textContent = sunriseDate.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+        sunsetEl.textContent = sunsetDate.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      }
+
+      // UV e Visibilidade
+      if (data.hourly) {
+        const currentHourIndex = data.hourly.time.findIndex(t => new Date(t) >= now) || 0;
+        const uv = data.hourly.uv_index[currentHourIndex];
+        const vis = data.hourly.visibility[currentHourIndex];
+        
+        uvIndexEl.textContent = uv !== undefined ? uv.toFixed(1) : "--";
+      }
+
+      // Previsões
+      renderHourly(data.hourly);
+      renderDaily(data.daily);
     }
 
     function renderHourly(hourly) {
@@ -922,7 +1178,6 @@
       let startIndex = hourly.time.findIndex(t => new Date(t) >= now);
       if (startIndex === -1) startIndex = 0;
 
-      // Pega as próximas 24 horas
       const next24 = hourly.time.slice(startIndex, startIndex + 24);
 
       next24.forEach((timeStr, idx) => {
@@ -930,7 +1185,7 @@
         const date = new Date(timeStr);
         const horaStr = date.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
         const code = hourly.weather_code[actualIdx];
-        const temp = Math.round(hourly.temperature_2m[actualIdx]);
+        const temp = formatTemp(hourly.temperature_2m[actualIdx]);
         const pop = hourly.precipitation_probability ? hourly.precipitation_probability[actualIdx] : 0;
         const info = getWeatherInfo(code);
 
@@ -939,7 +1194,7 @@
         card.innerHTML = `
           <div class="hourly-time">${idx === 0 ? 'Agora' : horaStr}</div>
           <div class="hourly-icon">${info.icon}</div>
-          <div class="hourly-temp">${temp}°C</div>
+          <div class="hourly-temp">${temp}${getTempUnitSymbol()}</div>
           ${pop > 0 ? `<div class="hourly-pop">💧 ${pop}%</div>` : '<div class="hourly-pop">&nbsp;</div>'}
         `;
         hourlyList.appendChild(card);
@@ -950,6 +1205,13 @@
       if (!daily || !daily.time) return;
       dailyList.innerHTML = "";
 
+      // Encontra temperatura mínima e máxima global da semana para a barra relativa
+      const allMaxs = daily.temperature_2m_max;
+      const allMins = daily.temperature_2m_min;
+      const weekMin = Math.min(...allMins);
+      const weekMax = Math.max(...allMaxs);
+      const tempRange = (weekMax - weekMin) || 1;
+
       daily.time.forEach((timeStr, idx) => {
         const date = new Date(timeStr + "T00:00:00");
         let dayName = date.toLocaleDateString("pt-BR", { weekday: "long" });
@@ -957,10 +1219,17 @@
         if (idx === 0) dayName = "Hoje";
 
         const code = daily.weather_code[idx];
-        const maxTemp = Math.round(daily.temperature_2m_max[idx]);
-        const minTemp = Math.round(daily.temperature_2m_min[idx]);
+        const rawMax = daily.temperature_2m_max[idx];
+        const rawMin = daily.temperature_2m_min[idx];
+        
+        const maxTemp = formatTemp(rawMax);
+        const minTemp = formatTemp(rawMin);
         const pop = daily.precipitation_probability_max ? daily.precipitation_probability_max[idx] : 0;
         const info = getWeatherInfo(code);
+
+        // Calcula a porcentagem para a barrinha visual de amplitude térmica
+        const leftPercent = Math.max(0, Math.min(100, ((rawMin - weekMin) / tempRange) * 100));
+        const widthPercent = Math.max(5, Math.min(100 - leftPercent, ((rawMax - rawMin) / tempRange) * 100));
 
         const row = document.createElement("div");
         row.className = "daily-row";
@@ -968,6 +1237,9 @@
           <div class="daily-day">${dayName}</div>
           <div class="daily-icon" title="${info.desc}">${info.icon}</div>
           <div class="daily-pop">${pop > 0 ? `💧 ${pop}%` : ''}</div>
+          <div class="daily-bar-container">
+            <div class="daily-bar-fill" style="left: ${leftPercent}%; width: ${widthPercent}%;"></div>
+          </div>
           <div class="daily-temp-range">
             <span class="daily-min">${minTemp}°</span>
             <span style="color: var(--text-muted); opacity:0.4;">/</span>
@@ -991,13 +1263,17 @@
           const lat = pos.coords.latitude;
           const lon = pos.coords.longitude;
           try {
-            // Reverse geocoding para pegar o nome
-            const revUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${lat.toFixed(2)},${lon.toFixed(2)}&count=1&language=pt&format=json`;
+            // Tenta obter nome da localização via Nominatim (reverse geocoding)
+            const revUrl = `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&accept-language=pt`;
             const res = await fetch(revUrl);
             const data = await res.json();
+            
             let nome = "Sua Localização";
-            if (data.results && data.results.length > 0) {
-              nome = formatPlaceName(data.results[0]);
+            if (data && data.address) {
+              const city = data.address.city || data.address.town || data.address.village || data.address.municipality || data.address.suburb;
+              const state = data.address.state;
+              const country = data.address.country;
+              nome = [city, state, country].filter(Boolean).join(", ");
             }
             await carregarClimaPorCoordenadas(lat, lon, nome);
           } catch (e) {
@@ -1020,6 +1296,11 @@
     });
 
     // Inicialização
+    if (currentUnit === "F") {
+      btnUnitC.classList.remove("active");
+      btnUnitF.classList.add("active");
+    }
+
     renderChips();
     // Busca inicial padrão
     buscarClimaPorNome("Brasília");
